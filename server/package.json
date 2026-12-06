@@ -1,0 +1,21 @@
+{
+  "name": "kolab-engineers-server",
+  "version": "1.0.0",
+  "description": "Express + MongoDB Atlas API for Kolab Engineer web, electronics, and SEO platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --use-system-ca server.js",
+    "dev": "node --use-system-ca --watch server.js",
+    "seed": "node --use-system-ca data/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^9.0.3"
+  }
+}

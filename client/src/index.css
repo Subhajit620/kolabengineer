@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal mobile filter strips while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgb(15 23 42 / 4%);
+}
+
+.market-shell {
+  background: radial-gradient(ellipse at 80% 0%, #eef0ff, transparent 36rem), #f8fafc;
+}
+
+.engineering-hero {
+  background:
+    radial-gradient(ellipse at 84% 12%, #26275c, transparent 51%),
+    radial-gradient(ellipse at 68% 100%, #103b43, transparent 58%),
+    #0c1124;
+}
+
+.engineering-grid {
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(165 180 252 / 11%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(165 180 252 / 11%) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(115deg, transparent 8%, black 95%);
+  animation: grid-drift 16s linear infinite;
+}
+
+.hero-orbit {
+  aspect-ratio: 1;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 13% 28%, #d6e4fa 0 1px, transparent 2px),
+    radial-gradient(circle at 83% 17%, #788eae 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 72%, #a4c1e1 0 1px, transparent 2px),
+    radial-gradient(circle at 23% 83%, #788eae 0 1px, transparent 2px),
+    radial-gradient(ellipse, #23334c, transparent 71%);
+}
+
+.hero-orbit-image {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  mask-image: radial-gradient(circle, black 48%, rgb(0 0 0 / 90%) 58%, transparent 75%);
+}
+
+.hero-orbit-plane {
+  position: absolute;
+  inset: var(--orbit-inset);
+  transform: rotate(var(--orbit-angle)) rotateX(var(--orbit-tilt));
+  pointer-events: none;
+}
+
+.hero-orbit-plane-inner {
+  --orbit-inset: 14%;
+  --orbit-angle: -30deg;
+  --orbit-tilt: 54deg;
+  --orbit-color: #94f5e0;
+  --orbit-period: 12s;
+  --orbit-delay: -2s;
+}
+
+.hero-orbit-plane-middle {
+  --orbit-inset: 8%;
+  --orbit-angle: 40deg;
+  --orbit-tilt: 58deg;
+  --orbit-color: #b9c3ff;
+  --orbit-period: 19s;
+  --orbit-delay: -9s;
+  --orbit-direction: reverse;
+}
+
+.hero-orbit-plane-outer {
+  --orbit-inset: 2%;
+  --orbit-angle: -13deg;
+  --orbit-tilt: 32deg;
+  --orbit-color: #d9e9ff;
+  --orbit-period: 26s;
+  --orbit-delay: -14s;
+}
+
+.hero-orbit-track {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(171 206 242 / 28%);
+  border-top-color: var(--orbit-color);
+  border-radius: 50%;
+  animation: hero-orbit-spin var(--orbit-period) linear var(--orbit-delay) infinite var(--orbit-direction, normal);
+}
+
+.hero-orbit-track::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(5px, 1.1vw, 9px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--orbit-color);
+  box-shadow: 0 0 11px 2px var(--orbit-color);
+  content: '';
+}
+
+.hero-orbit[data-paused='true'] .hero-orbit-track {
+  animation-play-state: paused;
+}
+
+@keyframes hero-orbit-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.engineering-panel {
+  background: linear-gradient(145deg, rgb(30 41 72 / 98%), rgb(13 22 43 / 96%));
+  box-shadow: 0 18px 45px rgb(3 7 18 / 28%), inset 0 1px rgb(255 255 255 / 6%);
+}
+
+.market-card {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 12px 32px rgb(51 65 85 / 7%);
+}
+
+.brand-logo-badge {
+  position: relative;
+  background:
+    linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) padding-box,
+    linear-gradient(135deg, rgba(4, 43, 94, 0.35), rgba(240, 100, 10, 0.55)) border-box;
+  border: 1.5px solid transparent;
+  box-shadow:
+    0 6px 18px -6px rgba(4, 43, 94, 0.22),
+    0 4px 12px -4px rgba(240, 100, 10, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.group:hover .brand-logo-badge {
+  background:
+    linear-gradient(145deg, #ffffff 0%, #fff7ed 100%) padding-box,
+    linear-gradient(135deg, #042b5e, #f0640a) border-box;
+  box-shadow:
+    0 10px 24px -6px rgba(4, 43, 94, 0.28),
+    0 6px 18px -4px rgba(240, 100, 10, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.brand-logo-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .brand-logo-sheen {
+  transform: translateX(120%);
+}
+
+@layer components {
+  .auth-field {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100;
+  }
+}
+
+@layer base {
+  :is(button, a, select):focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 32px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .engineering-grid,
+  .hero-orbit-track,
+  .animate-pulse {
+    animation: none;
+  }
+
+  .hero-orbit-control {
+    display: none;
+  }
+}
+
+/* Custom attractive brand-tinted scrollbar thumb */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #818cf8 #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8 0%, #6366f1 55%, #fb923c 100%);
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #fb923c 100%);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0284c7 0%, #4f46e5 55%, #ea580c 100%);
+  border-color: #e2e8f0;
+}
+
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(90deg, #0284c7 0%, #4f46e5 55%, #ea580c 100%);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #042b5e 0%, #4338ca 55%, #ea580c 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

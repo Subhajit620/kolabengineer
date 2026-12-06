@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Uploaded runtime assets
+server/uploads/
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
